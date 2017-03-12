@@ -30,8 +30,8 @@ Exactly one of these must be defined. This Handler is used if either `Handler.ma
 The error code of the response sent. Defaults to 200 on a new instance.
 ### `Response.body`: String
 The response sent to the client.
-### `Response.forward(path: String?)`: Void
-After calling this, once you return all data on this object is erased, and the request is reinterpreted as being for `path`. If `path` is undefined, only `matchErr` is used in the handlers ran.
+### `Response.forward(path: String)`: Void
+After calling this, once you return from `handle()` all data on this object is erased, and the request is reinterpreted as being for `path`.
 ### `Response.headers`: Object
 Headers sent in the response.
 ### `Response.request`: Request
