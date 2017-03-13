@@ -39,9 +39,9 @@ After defining these, the extension code should look like this:
 module.exports = function() {
   return [
     {
-		priority: 'normal',
-		/* more stuff to be put here later */
-      }
+      priority: 'normal',
+
+      /* more stuff to be put here later */
     }
   ]
 }
@@ -49,16 +49,15 @@ module.exports = function() {
 
 ###### Using `matchPath`
 
-`matchPath` tells the server what pages to run your extension on. For most extensions, you'll want them to be run on all pages. To do this, we can simply set it to `matchPath: '/*',`. If your extension is set to run early, you can render a page that doesn't exist. See the [randomnumber.js](https://github.com/racklab/Monorail/blob/devel/extensions/randomfile.js) included in the standard Monorail download for more on that. Because we're going over [datetime.js](https://github.com/racklab/Monorail/blob/devel/extensions/datetime.js), we use all pages for our `matchPath` and a normal priority.
+`matchPath` tells the server what pages to run your extension on. For most extensions, you'll want them to be run on all pages. To do this, we can simply set it to `matchPath: '/**' (`'/*'` doesn't include files in folders),`. If your extension is set to run early, you can render a page that doesn't exist. See the [randomnumber.js](https://github.com/racklab/Monorail/blob/devel/extensions/randomfile.js) included in the standard Monorail download for more on that. Because we're going over [datetime.js](https://github.com/racklab/Monorail/blob/devel/extensions/datetime.js), we use all pages for our `matchPath` and a normal priority.
 
 ```javascript
 module.exports = function() {
   return [
     {
       priority: 'normal',
-      matchPath: '/*',
+      matchPath: '/**',
       /* even more for later! */
-      }
     }
   ]
 }
@@ -75,7 +74,7 @@ module.exports = function() {
   return [
     {
       priority: 'normal',
-      matchPath: '/*',
+      matchPath: '/**',
       handle: function(res) {
         res.errCode = 200;
         /* soon */
@@ -102,7 +101,7 @@ module.exports = function() {
   return [
     {
       priority: 'normal',
-      matchPath: '/*',
+      matchPath: '/**',
       handle: function(res) {
         res.errCode = 200;
         res.body = res.body.replace('%datetime%', new Date())
